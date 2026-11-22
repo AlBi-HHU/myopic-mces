@@ -1,6 +1,27 @@
 // ── Shared processes for MCES Nextflow workflows ────────────────────────────
 // Included by one_dataset.nf and two_datasets.nf
 
+// ── 0. VALIDATE_SMILES ───────────────────────────────────────────────────────
+// Fails fast if any input SMILES can't be parsed by RDKit (or a line is empty),
+// instead of letting COMPUTE_BATCH tasks fail hours into the run.
+// stageAs keeps the two-dataset inputs apart even if both files share a name.
+
+process VALIDATE_SMILES {
+    tag 'validate'
+
+    input:
+        path smiles_files, stageAs: 'input?/*'
+        path script
+
+    output:
+        path 'smiles_validation.txt', emit: report
+
+    script:
+        """
+        python3 "${script}" ${smiles_files} > smiles_validation.txt
+        """
+}
+
 // ── 1. PREPARE_INPUT (one-dataset) ───────────────────────────────────────────
 // Splits a single SMILES list into batched HDF5 files (all pairwise comparisons).
 

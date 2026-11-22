@@ -9,18 +9,23 @@
 // Options:
 //   --threshold 10 --batch_size 224960000 --use_db_lookup --out results
 
-include { PREPARE_INPUT_TWO; COMPUTE_BATCH; COMBINE_BATCHES; SANITY_CHECK; WRITE_TO_DB } from './modules'
+include { VALIDATE_SMILES; PREPARE_INPUT_TWO; COMPUTE_BATCH; COMBINE_BATCHES; SANITY_CHECK; WRITE_TO_DB } from './modules'
 
 workflow TWO_DATASETS {
     if (!params.smiles_a || !params.smiles_b) {
         exit 1, "Provide --smiles_a <file.txt> and --smiles_b <file.txt>"
     }
 
-    n_a = file(params.smiles_a).readLines().size()
-    n_b = file(params.smiles_b).readLines().size()
+    smiles_a = file(params.smiles_a, checkIfExists: true)
+    smiles_b = file(params.smiles_b, checkIfExists: true)
+    n_a = smiles_a.readLines().size()
+    n_b = smiles_b.readLines().size()
 
-    // 1. Prepare
-    batches_ch = PREPARE_INPUT_TWO(params.smiles_a, params.smiles_b).flatten()
+    // 0. Validate: every SMILES must be RDKit-parsable (fails fast otherwise)
+    validated_ch = VALIDATE_SMILES([smiles_a, smiles_b], file("${moduleDir}/validate_smiles.py"))
+
+    // 1. Prepare (only starts once validation has passed)
+    batches_ch = PREPARE_INPUT_TWO(validated_ch.map { smiles_a }, validated_ch.map { smiles_b }).flatten()
 
     precomputed_ch = batches_ch.filter { it.name ==~ /batch0_precomputed\.hdf5/ }
     compute_ch    = batches_ch.filter { it.name ==~ /batch\d+\.hdf5/ }

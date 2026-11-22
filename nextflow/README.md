@@ -5,7 +5,9 @@ Two workflows built on shared modules:
 - `one_dataset.nf` — all pairwise MCES distances within a single SMILES list.
 - `two_datasets.nf` — all cross MCES distances between two SMILES lists.
 
-Both run the same steps: prepare input into batched HDF5, compute each
+Both run the same steps: check that every input SMILES is parsable by RDKit
+(failing within seconds instead of hours into the run; offending lines are
+listed in the error), prepare input into batched HDF5, compute each
 batch in parallel, combine batches into one HDF5, (optionally) sanity-check
 a random sample of distances against a fresh re-computation, and (optionally)
 write the computed distances back into the mces database.

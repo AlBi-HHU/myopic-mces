@@ -27,4 +27,30 @@ nextflow_pipeline {
             assert path("${params.out}/sanity_report.txt").text.contains("True")
         }
     }
+
+    test("fails fast on SMILES that RDKit can't parse") {
+
+        setup {
+            new File("$outputDir/smiles_invalid.txt").text = "CCO\nC1CC\nc1ccccc1\n"
+        }
+
+        when {
+            params {
+                smiles = "$outputDir/smiles_invalid.txt"
+                batch_size = 13
+                cpus = 2
+                out = "$outputDir"
+            }
+        }
+
+        then {
+            assert workflow.failed
+            assert workflow.trace.failed().size() == 1
+            assert workflow.trace.failed()[0].name.startsWith("ONE_DATASET:VALIDATE_SMILES")
+            assert workflow.trace.succeeded().size() == 0
+            // make sure it failed because of the invalid SMILES, not e.g. a missing rdkit
+            assert workflow.stdout.any { it.contains("1 of 3 SMILES could not be parsed by RDKit") }
+            assert workflow.stdout.any { it.contains(":2: C1CC") }
+        }
+    }
 }

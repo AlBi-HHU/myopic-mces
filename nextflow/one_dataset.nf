@@ -7,15 +7,19 @@
 // Options:
 //   --threshold 10 --batch_size 224960000 --use_db_lookup --out results
 
-include { PREPARE_INPUT_ONE; COMPUTE_BATCH; COMBINE_BATCHES; SANITY_CHECK; WRITE_TO_DB } from './modules'
+include { VALIDATE_SMILES; PREPARE_INPUT_ONE; COMPUTE_BATCH; COMBINE_BATCHES; SANITY_CHECK; WRITE_TO_DB } from './modules'
 
 workflow ONE_DATASET {
     if (!params.smiles) {
         exit 1, "Provide --smiles <file.txt> (one SMILES per line)"
     }
 
-    // 1. Prepare
-    batches_ch = PREPARE_INPUT_ONE(params.smiles).flatten()
+    // 0. Validate: every SMILES must be RDKit-parsable (fails fast otherwise)
+    smiles = file(params.smiles, checkIfExists: true)
+    validated_ch = VALIDATE_SMILES(smiles, file("${moduleDir}/validate_smiles.py"))
+
+    // 1. Prepare (only starts once validation has passed)
+    batches_ch = PREPARE_INPUT_ONE(validated_ch.map { smiles }).flatten()
 
     // Split: precomputed batch (from db lookup) vs batches to compute
     precomputed_ch = batches_ch.filter { it.name ==~ /batch0_precomputed\.hdf5/ }
