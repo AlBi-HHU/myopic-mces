@@ -49,8 +49,8 @@ nextflow_pipeline {
             assert workflow.trace.failed()[0].name.startsWith("ONE_DATASET:VALIDATE_SMILES")
             assert workflow.trace.succeeded().size() == 0
             // make sure it failed because of the invalid SMILES, not e.g. a missing rdkit
-            assert workflow.stdout.any { it.contains("1 of 3 SMILES could not be parsed by RDKit") }
-            assert workflow.stdout.any { it.contains(":2: C1CC") }
+            assert workflow.stderr.any { it.contains("1 of 3 SMILES could not be parsed by RDKit") }
+            assert workflow.stderr.any { it.contains(":2: C1CC") }
         }
     }
 }
