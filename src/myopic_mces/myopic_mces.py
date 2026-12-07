@@ -147,10 +147,17 @@ def hdf5_input(file_path):
     print(f'done, took {(time.time() - t0) / 60:.1f}min')
     return zip(*inputs_raw)
 
-# TODO: um structure mapping erweitern
-def hdf5_output(results, file_path, write_times=True, write_modes=True, args={}):
+# helper function for structure output
+def format_mapping(mapping):
+    if mapping is None:
+        return ''
+    mapping_str = repr(mapping).replace(', ', ',').replace(': ', ':')
+    return f'"{mapping_str}"'
+
+def hdf5_output(results, file_path, write_times=True, write_modes=True, args=None):
     import h5py
-    print('writing hdf5 output')
+    args = dict(args) if args else {}
+    print(f'writing hdf5 output into {file_path}')
     t0 = time.time()
     with h5py.File(file_path, 'a') as f:
         indices = f['computation_indices']
@@ -161,9 +168,20 @@ def hdf5_output(results, file_path, write_times=True, write_modes=True, args={})
         if (write_modes):
             f.create_dataset('computation_modes', data=[row[3] if len(row) > 3 else -1 for row in results], compression='gzip')
         comp_args = f.create_group('computation_args')
-        for k, v in args:
+        for k, v in args.items():
             if v is not None:
                 comp_args[k] = v
+        if (args.get('structure')):
+            f.create_dataset('mces_structures', data=[format_mapping(row[4]) if len(row) > 4 else -1 for row in results], compression='gzip')
+        # numbered smiles are in place 5 and 6 if there is a mapping and in place 4 and 5 if there isn't
+        # TODO: think about whether num_smiles1 is always the same
+            if (args.get('num_smiles')):
+                f.create_dataset('num_smiles1', data=[row[5] if len(row) > 5 else '' for row in results], compression='gzip')
+                f.create_dataset('num_smiles2', data=[row[6] if len(row) > 6 else '' for row in results], compression='gzip')
+        else:        
+            if (args.get('num_smiles')):
+                f.create_dataset('num_smiles1', data=[row[4] if len(row) > 4 else '' for row in results], compression='gzip')
+                f.create_dataset('num_smiles2', data=[row[5] if len(row) > 5 else '' for row in results], compression='gzip')
     print(f'done, took {(time.time() - t0) / 60:.1f}min')
 
 def filter_inputs(inputs,dmatrix_file,threshold=None):
@@ -312,12 +330,6 @@ def main():
     else:
         with open(args.output, 'w') as out_handle:
             if args.structure:
-
-                def format_mapping(mapping):
-                    if mapping is None:
-                        return ''
-                    mapping_str = repr(mapping).replace(', ', ',').replace(': ', ':')
-                    return f'"{mapping_str}"'
 
                 if args.num_smiles:
                     for ind, distance, duration, compute_mode, mapping, num_smiles1, num_smiles2 in results:
