@@ -63,6 +63,7 @@ Defaults are defined in `nextflow.config`; override any on the command line.
 | `sanity_check` | `true` | Run a random-sample sanity check after combining |
 | `sanity_samples` | `10000` | Number of pairs to recompute in the sanity check |
 | `out` | `results` | Output directory for `combined.hdf5` and `sanity_report.txt` |
+| `profile` | `None` | Nextflow configuration profile for cluster usage or depending on the ILP solver, use `-profile ara,cbc` for example. |
 
 ## Output
 
