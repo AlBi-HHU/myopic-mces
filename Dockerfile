@@ -15,8 +15,8 @@ WORKDIR /app
 ENV UV_LINK_MODE=copy
 
 COPY . .
-RUN --mount=type=ssh --mount=type=cache,target=/root/.cache/uv \
-    uv sync --locked --extra db --extra hdf5 --extra cplex --extra cpp
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --locked --extra hdf5 --extra cplex --extra cpp
 
 # `docplex config --upgrade` (see nextflow/modules.nf) switches the pip
 # `cplex` package from its bundled size-limited Community Edition engine to a
@@ -40,3 +40,6 @@ RUN /app/.venv/bin/python -c "from myopic_mces._cpp import load_cpp_filters; m, 
 RUN chmod -R o+rwX /app/.venv
 
 ENV PATH="/app/.venv/bin:$PATH"
+
+# install ps
+RUN apt-get update && apt-get install -y procps && rm -rf /var/lib/apt/lists/*
