@@ -105,7 +105,6 @@ def MCES(smiles1, smiles2, threshold=10, i=0, solver='COIN_CMD', solver_options=
     compute_mode_filter = compute_mode
 
     # calculate MCES
-    print(f"START {smiles1}, {smiles2}", flush=True)
     try:
         if not structure:
             distance, compute_mode = MCES_ILP(G1, G2, threshold, solver, solver_options=solver_options,
@@ -121,7 +120,6 @@ def MCES(smiles1, smiles2, threshold=10, i=0, solver='COIN_CMD', solver_options=
             compute_mode = ComputationMode.EXACT.value
         else:
             raise e
-    print("END", flush=True)
     # if ILP computation does not have a result because the time limit was reached, use the filter
     # supported for CPLEX and CBC
     if (threshold != -1):
