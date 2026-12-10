@@ -15,8 +15,8 @@ WORKDIR /app
 ENV UV_LINK_MODE=copy
 
 COPY . .
-RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --locked --extra hdf5 --extra cplex --extra cpp
+RUN --mount=type=ssh --mount=type=cache,target=/root/.cache/uv \
+    uv sync --locked --extra db --extra hdf5 --extra cplex --extra cpp
 
 # `docplex config --upgrade` (see nextflow/modules.nf) switches the pip
 # `cplex` package from its bundled size-limited Community Edition engine to a

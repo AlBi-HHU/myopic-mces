@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
@@ -167,7 +167,7 @@ dependencies = [
 
 [[package]]
 name = "myopic-mces"
-version = "2.3.0"
+version = "2.4.0"
 source = { editable = "." }
 dependencies = [
     { name = "cbcbox" },
@@ -208,7 +208,7 @@ requires-dist = [
     { name = "h5py", marker = "extra == 'hdf5'", specifier = ">=3.11.0" },
     { name = "joblib", specifier = ">=1.2.0" },
     { name = "mcesdb", marker = "extra == 'db'", git = "ssh://git@git.uni-jena.de/bioinf-mit/ms/mces/mces-database.git" },
-    { name = "myopic-mces-cpp", marker = "extra == 'cpp'", specifier = "==2.3.0" },
+    { name = "myopic-mces-cpp", marker = "extra == 'cpp'", specifier = "==2.4.0" },
     { name = "networkx", specifier = ">=3.0" },
     { name = "pulp", extras = ["cbc"], specifier = ">=4.0.0,<5" },
     { name = "rdkit", specifier = ">=2022.9.5" },
@@ -225,27 +225,27 @@ dev = [
 
 [[package]]
 name = "myopic-mces-cpp"
-version = "2.3.0"
+version = "2.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "rdkit" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c9/59/e430439db78d1b114403117cdb96f440e95fafd62120733f6fbd83d7e0df/myopic_mces_cpp-2.3.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:7ed78e6a4663c370c019821925d6c9de8967ec001a4745d6b39dcb28fc1e2ee4", size = 23881, upload-time = "2026-11-05T09:50:20.657Z" },
-    { url = "https://files.pythonhosted.org/packages/d3/4a/040f706f4b2e425675d9361456c7d02864ce5287e15b96da86b3c94fc9b7/myopic_mces_cpp-2.3.0-cp312-cp312-macosx_11_0_x86_64.whl", hash = "sha256:a5f7504b6331694394272c264a2bf3ca068a5c4feb6a54729f82b1a038781ba9", size = 24356, upload-time = "2026-11-05T09:50:21.862Z" },
-    { url = "https://files.pythonhosted.org/packages/4e/a5/1022ae7579e53f3fe51b63c1b185019ff2da9aeb519441fd278b2922c2f9/myopic_mces_cpp-2.3.0-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:a65c7c4b74a47696afa3848145f73c991469688c90adc64c16fc772e601ef63a", size = 30484, upload-time = "2026-11-05T09:50:23.069Z" },
-    { url = "https://files.pythonhosted.org/packages/bf/02/92e5c1240828a655a22e33a060f5808fd2db1f64f110f7bdc960c613b0d2/myopic_mces_cpp-2.3.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:060938cade6903fce0e30888b654e115ebf6f974e750bd2a5032fdbcb113617c", size = 31195, upload-time = "2026-11-05T09:50:24.746Z" },
-    { url = "https://files.pythonhosted.org/packages/ed/6d/fc530708817000984c29114d95c4e6daf4dcb28832f2a926bce63ae0b9bf/myopic_mces_cpp-2.3.0-cp312-cp312-win_amd64.whl", hash = "sha256:7e4655ab2462084d51d1eab60f107be4e063bcd9696ac4d46a5db5865580d857", size = 218558, upload-time = "2026-11-05T09:50:26.051Z" },
-    { url = "https://files.pythonhosted.org/packages/95/bb/4d60d4d715d08f125f45e8b4ab213810730bb5481a5ac6b8cdbfb582828f/myopic_mces_cpp-2.3.0-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:0232f10611412cc5b66460804913aacd2c31cacc2403fff59d08bea71aa916a5", size = 23880, upload-time = "2026-11-05T09:50:27.299Z" },
-    { url = "https://files.pythonhosted.org/packages/5c/4c/ce02035ae3dc154d51a736551db41ea79b54f0cea9abffa0a97cabfd3e68/myopic_mces_cpp-2.3.0-cp313-cp313-macosx_11_0_x86_64.whl", hash = "sha256:946c544fb5caca7b36b9fb34023184ea4ea77f92771ef092a9855aa4d65cf469", size = 24362, upload-time = "2026-11-05T09:50:28.473Z" },
-    { url = "https://files.pythonhosted.org/packages/de/19/c51ac70d383257461b8cbd59d3be8025b76df118d0e01c7a2e0a30749025/myopic_mces_cpp-2.3.0-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:ae2e5dc5a14af27339cf2b0e95178eb98adbed6c630076ae9dfa8a025792df91", size = 30487, upload-time = "2026-11-05T09:50:29.688Z" },
-    { url = "https://files.pythonhosted.org/packages/dc/4b/f8f16d94235175b596569b7c37b2cb02d5a3e0e88b030b55c3e8c4ff73b9/myopic_mces_cpp-2.3.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:06778c23b7443aaa284c7cfc280430a629f320b515de3b59bb059fb201fc4fda", size = 31199, upload-time = "2026-11-05T09:50:30.843Z" },
-    { url = "https://files.pythonhosted.org/packages/00/68/77c1a081dd457d46f356982d460d38e4b56bc9992b3eb7d46a2f46d413f8/myopic_mces_cpp-2.3.0-cp313-cp313-win_amd64.whl", hash = "sha256:7ca77847a6f7ac53b0e0cad7308d3bb955253a7b860aff6c15c071f19617edaa", size = 218549, upload-time = "2026-11-05T09:50:32.157Z" },
-    { url = "https://files.pythonhosted.org/packages/ee/57/cc81ed242b9408c33ea310390b98237241d9d4ef0ad46a7a2fc7fa1e8994/myopic_mces_cpp-2.3.0-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:d7edcc599d8af107f40fbcfbcca2b08cd6bca2cde4619102374e3595e6e55c2d", size = 23899, upload-time = "2026-11-05T09:50:33.684Z" },
-    { url = "https://files.pythonhosted.org/packages/cc/aa/575e362e54684fbc3b7665827942db05f1e6df1928c224c3878ddc029c13/myopic_mces_cpp-2.3.0-cp314-cp314-macosx_11_0_x86_64.whl", hash = "sha256:876dae814f760c185ff355a27854c0e604fc5e7169570e36c45d2c06f5448ccd", size = 24368, upload-time = "2026-11-05T09:50:34.77Z" },
-    { url = "https://files.pythonhosted.org/packages/21/ca/e2e3e80a39ad567dbd5fff029d7e84b6b2f22290998045a584b67e38d3e0/myopic_mces_cpp-2.3.0-cp314-cp314-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:4ca9d26ed4f1b0ae58217b367d4341b6dc7ea5c45dff6ed5261118452eb0d720", size = 30498, upload-time = "2026-11-05T09:50:36.91Z" },
-    { url = "https://files.pythonhosted.org/packages/18/47/c8b3b25d983eeea95ea87dbb356961d8674430b776608e0718d8e9b716a0/myopic_mces_cpp-2.3.0-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a3ae94c55dd0e2a1d8e23467b25a28de71ed13454636f653be26b87ae44b603d", size = 31209, upload-time = "2026-11-05T09:50:38.143Z" },
-    { url = "https://files.pythonhosted.org/packages/0c/02/06efc2be229997ccc000c38afb49bf9356219fc4ba6b30d7470be10b899e/myopic_mces_cpp-2.3.0-cp314-cp314-win_amd64.whl", hash = "sha256:53548c494236824dd0b5307d522454a3b738836e5d8c9c8ea08f0e9b3a9cdef8", size = 225854, upload-time = "2026-11-05T09:50:39.485Z" },
+    { url = "https://files.pythonhosted.org/packages/e9/e7/c04e8dbfc370e0c351a7fd132c4d825776921852e91d32d55e26be1a22ee/myopic_mces_cpp-2.4.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:3f2f9b81cc45eff7d7ab50add47121e564560e0eb0239a6991991f2c5bf06d48", size = 23882, upload-time = "2026-12-07T12:36:11.352Z" },
+    { url = "https://files.pythonhosted.org/packages/14/eb/9404e9f1a91d5ca46fae3a30d44a741de960dea18f5275f5ef01da561485/myopic_mces_cpp-2.4.0-cp312-cp312-macosx_11_0_x86_64.whl", hash = "sha256:b7a4433ddb6252e7dfee91e845ced8ac211ba6942d49fa8f74badf7af12c75ae", size = 24358, upload-time = "2026-12-07T12:36:12.448Z" },
+    { url = "https://files.pythonhosted.org/packages/9d/bf/ce5f30284352c2f2f6ef70c5342a5fa6360a71812498c978fbcb68b815c9/myopic_mces_cpp-2.4.0-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:d2f0cd49ba0e5768cc61a8cc7e9ec8a61b32634474c8741e61b3db9143117892", size = 30484, upload-time = "2026-12-07T12:36:13.374Z" },
+    { url = "https://files.pythonhosted.org/packages/81/93/957da18510c07df5ac00ae91a576108b49df479a2583c190f20918224c00/myopic_mces_cpp-2.4.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:4c9fcbc24e7141c6360b9db80edae754bdda3b16fef56530ff9c12c871da5803", size = 31198, upload-time = "2026-12-07T12:36:14.373Z" },
+    { url = "https://files.pythonhosted.org/packages/25/cd/0429fb932b7eb0a9bf184816fa6dcd9b2cf7a42503d2d8870a3aef20930a/myopic_mces_cpp-2.4.0-cp312-cp312-win_amd64.whl", hash = "sha256:a6716717cbdba65ef852540441fc9121d2d9186c68632c399d58a3dd39405807", size = 218047, upload-time = "2026-12-07T12:36:15.413Z" },
+    { url = "https://files.pythonhosted.org/packages/ef/88/af84ef04c8fe8b0fa1a071b1305eee18c05a65440ffbe575c879fbb71979/myopic_mces_cpp-2.4.0-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:1d9f2796fd901ade5f4a71a4613d88dd3d4695f73a7ef6f481bcf17bf3b1e8b9", size = 23883, upload-time = "2026-12-07T12:36:16.774Z" },
+    { url = "https://files.pythonhosted.org/packages/b1/57/b652f24f8b53cac7c328c19e436fe3303e98db2be90e5a0ccaf94ce38165/myopic_mces_cpp-2.4.0-cp313-cp313-macosx_11_0_x86_64.whl", hash = "sha256:6b4bfb9226913bdf55bfcdade0c63a91e62656c2c4dfdf49b170538e466feddf", size = 24363, upload-time = "2026-12-07T12:36:17.692Z" },
+    { url = "https://files.pythonhosted.org/packages/6d/7f/ac33ca4d4e0e6acd09fb696e6e48f91e3f2858a0350d74479696b5da9a86/myopic_mces_cpp-2.4.0-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:301d384b96f91943a8dee3b0462a9d7dec707cbc79769aa9dd176ed524984657", size = 30487, upload-time = "2026-12-07T12:36:18.784Z" },
+    { url = "https://files.pythonhosted.org/packages/82/05/f86483cf56b1b50ee9084916d6185737f4f1ef622944b8e39dbad4861d82/myopic_mces_cpp-2.4.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:4ba1f669bed325cd03aaa7243df1cf7c7892a3f7440d38a1ac5eab59f915dc7e", size = 31198, upload-time = "2026-12-07T12:36:19.701Z" },
+    { url = "https://files.pythonhosted.org/packages/06/eb/64a1f5def0deb7f0944c9fbbd94748451abce1eff2d9df31749168555a0e/myopic_mces_cpp-2.4.0-cp313-cp313-win_amd64.whl", hash = "sha256:79a8d1a601e8aecdfbc57be57aa96a558f1e9740b3858e0192c0ef0f6fc7bcf8", size = 218050, upload-time = "2026-12-07T12:36:20.704Z" },
+    { url = "https://files.pythonhosted.org/packages/db/e0/36fc9b95b590d786eacf321296ccdcc4e48c3515bb04336f4b1c6d9ade71/myopic_mces_cpp-2.4.0-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:257338bae78abac94c32653b2ab259d37294a0b1cf5e17c517032eb6bc7261c5", size = 23901, upload-time = "2026-12-07T12:36:21.786Z" },
+    { url = "https://files.pythonhosted.org/packages/26/a5/74a5ff4e6a26d925da10d0644851d2a59410c214554ffba08ebab3a9757c/myopic_mces_cpp-2.4.0-cp314-cp314-macosx_11_0_x86_64.whl", hash = "sha256:d3a4d24d59be9ffa2e4b9d16331d73dfd3d1b743c55088c9fa75ab484c79ca6d", size = 24369, upload-time = "2026-12-07T12:36:22.693Z" },
+    { url = "https://files.pythonhosted.org/packages/4f/c5/c85a45407ccd4c80b9c80849b6b393f6e2f6f1362a858787bbaabaf1c475/myopic_mces_cpp-2.4.0-cp314-cp314-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:90e068894250513a5e66584308b8b85f91d7ba3d11f25b84a70f0c2a3b66f5fe", size = 30501, upload-time = "2026-12-07T12:36:23.661Z" },
+    { url = "https://files.pythonhosted.org/packages/da/3d/2012e7853b455a6ad31c85c856be3a47f1f01663b9d00dc8dc5b08c9f154/myopic_mces_cpp-2.4.0-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:43544189dcaed0c487271d2c88f43689a59ce452e6db6880f2d856304b358a2f", size = 31211, upload-time = "2026-12-07T12:36:24.589Z" },
+    { url = "https://files.pythonhosted.org/packages/c5/91/3b396dcd4bd9c295476c8b63038601cbb92fde82e018091049e8f1fed22f/myopic_mces_cpp-2.4.0-cp314-cp314-win_amd64.whl", hash = "sha256:6bc41e1589a30826f93815a488bce7987e917ead07daefcde6ccf82c01a05e13", size = 225381, upload-time = "2026-12-07T12:36:25.575Z" },
 ]
 
 [[package]]
