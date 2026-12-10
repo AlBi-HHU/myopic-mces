@@ -133,3 +133,5 @@ dmypy.json
 
 # testing wheel
 
+*.code-workspace
+

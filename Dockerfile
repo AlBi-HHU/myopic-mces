@@ -40,3 +40,6 @@ RUN /app/.venv/bin/python -c "from myopic_mces._cpp import load_cpp_filters; m, 
 RUN chmod -R o+rwX /app/.venv
 
 ENV PATH="/app/.venv/bin:$PATH"
+
+# install ps
+RUN apt-get update && apt-get install -y procps && rm -rf /var/lib/apt/lists/*
