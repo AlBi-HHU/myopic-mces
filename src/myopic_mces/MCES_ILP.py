@@ -62,6 +62,10 @@ def construct_ILP(G1, G2, threshold, no_ilp_threshold=False):
                                lowBound = 0,
                                upBound = 1,
                                cat = pulp.LpInteger)
+    # PuLP >= 4 keeps the '-' of the index -1 in the variable names. LP files (e.g. CPLEX_CMD) read it as a
+    # minus, i.e. as a different ILP with wrong distances.
+    for v in c.values():
+        v.name = v.name.replace('-', '_')
 
 
     #objective function
